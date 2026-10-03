@@ -7,7 +7,11 @@ var logger = require('morgan');
 var indexRouter = require('./app_server/routes/index');
 var usersRouter = require('./app_server/routes/users');
 var travelRouter = require('./app_server/routes/travel');
+var apiRouter = require('./app_api/routes/index');
 var handlebars = require('hbs');
+
+// Brings in DB
+require('./app_api/models/db');
 
 var app = express();
 
@@ -18,6 +22,7 @@ app.set('views', path.join(__dirname, 'app_server', 'views'));
 handlebars.registerPartials(__dirname + '/app_server/views/partials');
 
 app.set('view engine', 'hbs');
+// app.set('view options', {defaultLayout: 'layouts/layout'}); // Was not working as intended, moved to expliciting calling layout in each route render
 
 app.use(logger('dev'));
 app.use(express.json());
@@ -28,6 +33,7 @@ app.use(express.static(path.join(__dirname, 'public')));
 app.use('/', indexRouter);
 app.use('/users', usersRouter);
 app.use('/travel', travelRouter);
+app.use('/api', apiRouter);
 
 // catch 404 and forward to error handler
 app.use(function(req, res, next) {
