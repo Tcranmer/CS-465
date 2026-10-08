@@ -53,8 +53,78 @@ const tripsFindByCode = async(req, res) => {
     }
 };
 
+// POST: /trips - adds a new trip
+// Regardless of outcome, response must include HTML status code
+// and JSON message to client
+const tripsAddTrip = async(req, res) => {
+    const newTrip = new Trip({
+        code: req.body.code,
+        name: req.body.name,
+        length: req.body.length,
+        start: req.body.start,
+        resort: req.body.resort,
+        perPerson: req.body.perPerson,
+        image: req.body.image,
+        description: req.body.description,
+        description2: req.body.description2
+    });
+
+    const q = await newTrip.save();
+
+    if (!q) { // database returned no data
+        return res
+            .status(400)
+            .json(err);
+    } else { // database returned data
+        return res
+            .status(201)
+            .json(q);
+    }
+
+};
+
+// PUT: /trips/:tripCode - Add a new trip or update an existing trip
+// Regardless of outcome, response must include HTML status code
+// and JSON message to client
+const tripsUpdateTrip = async(req, res) => {
+
+    //Message logging for debugging
+    //console.log(req.params);
+    //console.log(req.body);
+    const q = await Model
+        .findOneAndUpdate(
+            { 'code' : req.params.tripCode }, // find trip by code
+            { 
+                code: req.body.code,
+                name: req.body.name,
+                length: req.body.length,
+                start: req.body.start,
+                resort: req.body.resort,
+                perPerson: req.body.perPerson,
+                image: req.body.image,
+                description: req.body.description,
+                description2: req.body.description2
+            }
+        )
+        .exec();
+
+    if (!q) { // database returned no data
+        return res
+            .status(400)
+            .json(err);
+    } else { // database returned data
+        return res
+            .status(201)
+            .json(q);
+    }
+
+    // Uncomment the following for results on the console
+    // console.log(q);
+};
 
 module.exports = {
     tripsList,
-    tripsFindByCode
+    tripsFindByCode,
+    tripsAddTrip,
+    tripsUpdateTrip
 };
