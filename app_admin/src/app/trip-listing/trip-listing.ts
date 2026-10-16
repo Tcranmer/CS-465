@@ -1,3 +1,4 @@
+import { Authentication } from '../services/authentication';
 import { Component, OnInit, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { TripCard} from '../trip-card/trip-card';
@@ -21,7 +22,10 @@ export class TripListing implements OnInit {
   trips = signal<Trip[]>([]);
   message: string = '';
 
-  constructor(private tripData: TripData, private router: Router) {
+  constructor(private tripData: TripData, 
+              private router: Router,
+              private authenticationService: Authentication) {
+
     console.log('trip-listing constructor');
   }
 
@@ -52,6 +56,11 @@ export class TripListing implements OnInit {
   ngOnInit(): void {
     console.log('ngOnInit');
     this.getStuff();
+  }
+
+  public isLoggedIn() {
+
+    return this.authenticationService.isLoggedIn();
   }
 }
 
