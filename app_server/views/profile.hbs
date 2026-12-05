@@ -1,0 +1,26 @@
+<head>
+    <meta charset="UTF-8">
+    <title>Your Profile</title>
+    <link rel="stylesheet" href="/css/style.css" type="text/css">
+</head>
+<body>
+    <div id="background">
+        <div id="page">
+            {{> header }}
+            <div id="contents">
+                <div class="box">
+                    <div>
+                        <div class="body">
+                            <h1>Your Profile</h1>
+                            <p>Welcome, {{username}}!</p>
+                            <p>Email: {{email}}</p>
+                            <p>First Name: {{firstName}}</p>
+                            <p>Last Name: {{lastName}}</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            {{> footer }}
+        </div>
+    </div>
+</body>

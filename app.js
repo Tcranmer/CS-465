@@ -5,10 +5,13 @@ var cookieParser = require('cookie-parser');
 var logger = require('morgan');
 
 var indexRouter = require('./app_server/routes/index');
+var customerAuthRouter = require('./app_server/routes/customerAuth');
 var usersRouter = require('./app_server/routes/users');
 var travelRouter = require('./app_server/routes/travel');
 var apiRouter = require('./app_api/routes/index');
 var handlebars = require('hbs');
+
+require('dotenv').config();
 
 // Wire in our authentication module
 var passport = require('passport');
@@ -18,7 +21,7 @@ require('./app_api/config/passport');
 require('./app_api/models/db');
 
 
-require('dotenv').config();
+
 
 var app = express();
 
@@ -50,7 +53,7 @@ app.use('/', indexRouter);
 app.use('/users', usersRouter);
 app.use('/travel', travelRouter);
 app.use('/api', apiRouter);
-
+app.use('/', customerAuthRouter);
 // Catch unauthorized error and create 401
 app.use((err, req, res, next) => {
   if(err.name === 'UnauthorizedError') {

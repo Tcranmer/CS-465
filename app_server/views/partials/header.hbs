@@ -25,6 +25,18 @@
             <li {{#if current_contact}}class="selected"{{/if}}>
                 <a href="/contact">Contact</a>
             </li>
+            {{#if customerLoggedIn}}
+                <li {{#if current_profile}}class="selected"{{/if}}>
+                    <a href="/profile">Profile</a>
+                </li>
+                <li>
+                    <a href="/logout">Logout</a>
+                </li>
+            {{else}}
+                <li {{#if current_login}}class="selected"{{/if}}>
+                    <a href="/login">Login</a>
+                </li>
+            {{/if}}
         </ul>
     </div>
 </div>

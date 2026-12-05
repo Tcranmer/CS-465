@@ -1,6 +1,8 @@
 var express = require('express');
 var router = express.Router();
 const ctrlMain = require('../controllers/main');
+const customerUser = require('../../app_api/models/customer');
+const customerAuth = require('../controllers/customerAuth');
 
 /* GET home page. */
 router.get('/', ctrlMain.index);
@@ -31,6 +33,30 @@ router.get('/about', function(req, res, next) {
 /* GET Contact page */
 router.get('/contact', function(req, res, next) {
   res.render('contact', { title: 'Travlr Getaways - Contact', current_contact: true, layout: 'layouts/layout' });
+});
+
+router.get('/login', function(req, res, next) {
+  res.render('login', { title: 'Travlr Getaways - Login Page', current_login: true, layout: 'layouts/layout'});
+});
+
+router.get('/register', function(req, res, next) {
+  res.render('register', { title: 'Travlr Getaways - Register Page', current_register: true, layout: 'layouts/layout'});
+});
+
+router.get('/profile', customerAuth.requireLogin, async function(req, res, next) {
+  try {
+    const customer = await customerUser.findById(req.customerID);
+
+    if (!customer) {
+      res.clearCookie('customerToken');
+      return res.redirect('/login');
+    }
+
+    // Render profile
+    res.render('profile', { title: 'Travlr Getaways - Your Profile', current_profile: true, customerLoggedIn: true, username: customer.username, email: customer.email, firstName: customer.firstName, lastName: customer.lastName, layout: 'layouts/layout'}); 
+    } catch (err) {
+      next(err);
+    }
 });
 
 module.exports = router;
